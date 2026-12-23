@@ -41,10 +41,12 @@ Create `.local-config.json` (git-ignored) to pre-fill your server on the sign-in
 ```
 npm install
 npm run dev     # browser preview at http://localhost:5190 (arrows = remote, Esc/Backspace = Back)
-npm run tv      # build, package, install and launch on the TV
+npm run tv      # build, package, install and launch on your own TV
+npm run build   # a build without anything personal in it, safe to share
+npm test
 ```
 
-The token in `.devmode-token` is only baked into TV builds (`npm run build`), never into the dev server.
+The token in `.devmode-token` is only baked in by `npm run tv`. Don't share that `.ipk`: anyone who has it can read your token and server address.
 
 ## License
 

@@ -22,6 +22,7 @@ if (!process.argv.includes('--launch-only')) {
   mkdirSync(out);
   ares('ares-package', ['dist', '-o', out, '--no-minify']);
   const ipk = readdirSync(out).find((f) => f.endsWith('.ipk'));
+  console.log('This .ipk is for your own TV: it can hold your Developer Mode token and server address. Do not share it.');
   ares('ares-install', ['-d', device, join(out, ipk)]);
 }
 ares('ares-launch', ['-d', device, appId]);

@@ -128,10 +128,13 @@ export function buildUrl(path, query, server = auth?.server) {
 export async function request(path, { method = 'GET', query, body, server, token, signal, device } = {}) {
   // requests to a specific server without a token are sign-in steps: use the new account's device id
   const dev = device || (server && !token ? pendingDevice || deviceId() : deviceId());
+  // null, not undefined: undefined would make authHeader fall back to the active account's token,
+  // and a server you are only signing in to must never see that
+  const tok = token ?? (server ? null : auth?.token);
   const res = await fetch(buildUrl(path, query, server ?? auth?.server), {
     method,
     signal,
-    headers: { Authorization: authHeader(token ?? (server ? undefined : auth?.token), dev), ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    headers: { Authorization: authHeader(tok, dev), ...(body ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   });
   if (res.status === 401 && auth && !server) {

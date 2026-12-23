@@ -19,7 +19,7 @@ The deploy script expects this folder layout, side by side:
   webos-tools/     LG webOS CLI (not a git repo)
 ```
 
-1. Install Node.js 22 and git. Clone the private `manubrium-tv` repo from your GitHub account
+1. Install Node.js 22 and git. Clone the `manubrium-tv` repo from your GitHub account
    into `<parent>`.
 2. Set the repo-local identity before the first commit:
    ```
@@ -58,7 +58,7 @@ npm run tv         # build, package to ipk/, install and launch on the TV
 npm run tv:launch  # just relaunch
 ```
 
-- The `.devmode-token` is baked in only by `npm run build` / `npm run tv`, never by the dev server.
+- The `.devmode-token` is baked in only by `npm run tv`. Never share that `.ipk`; `npm run build` makes a clean one.
 - The build is one classic deferred IIFE script targeting chrome87, because webOS loads apps from
   `file://` and can block module scripts (`vite.config.js`).
 
@@ -87,6 +87,6 @@ npm run tv:launch  # just relaunch
 
 ## Repo rules
 
-The repo is private but treated as public. Never commit `.devmode-token`, `.local-config.json`,
+The repo is public. Never commit `.devmode-token`, `.local-config.json`,
 the TV's IP, names, emails or local paths. Commit as `Vijay <vijay@example.invalid>`.
 No AI credit anywhere.

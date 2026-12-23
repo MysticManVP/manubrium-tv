@@ -2,13 +2,12 @@ import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
 import { existsSync, readFileSync } from 'node:fs';
 
-// Developer Mode session token for self-renewal: read from a local, git-ignored file and
-// only baked into TV builds (the browser dev server never gets it).
-// Personal defaults (e.g. your server address) live in a local, git-ignored file.
-const localConfig = existsSync('.local-config.json') ? JSON.parse(readFileSync('.local-config.json', 'utf8')) : {};
-
-const devToken = (command) =>
-  command === 'build' && existsSync('.devmode-token') ? readFileSync('.devmode-token', 'utf8').trim() : '';
+// Two local, git-ignored files hold personal things: the TV's Developer Mode session token (for self-renewal)
+// and defaults such as your server address. The token goes only into the build for your own TV (npm run tv).
+// A plain `npm run build` contains neither, so that is the one to share.
+const personal = (mode) => mode === 'tv' || mode === 'development';
+const localConfig = (mode) => (personal(mode) && existsSync('.local-config.json') ? JSON.parse(readFileSync('.local-config.json', 'utf8')) : {});
+const devToken = (mode) => (mode === 'tv' && existsSync('.devmode-token') ? readFileSync('.devmode-token', 'utf8').trim() : '');
 
 // webOS loads apps from file://, where module scripts can be blocked.
 // Ship one classic, deferred script instead.
@@ -23,10 +22,10 @@ const classicScript = {
   },
 };
 
-export default defineConfig(({ command }) => ({
+export default defineConfig(({ mode }) => ({
   define: {
-    __DEVMODE_TOKEN__: JSON.stringify(devToken(command)),
-    __DEFAULT_SERVER__: JSON.stringify(localConfig.defaultServer || ''),
+    __DEVMODE_TOKEN__: JSON.stringify(devToken(mode)),
+    __DEFAULT_SERVER__: JSON.stringify(localConfig(mode).defaultServer || ''),
   },
   base: './',
   plugins: [preact(), classicScript],

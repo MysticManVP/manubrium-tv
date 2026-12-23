@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "tv": "vite build && node scripts/deploy.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "tv": "vite build --mode tv && node scripts/deploy.mjs",
     "tv:launch": "node scripts/deploy.mjs --launch-only"
   },
   "dependencies": {
